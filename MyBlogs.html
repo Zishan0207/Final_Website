@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Blogs</title>
+    <link rel="stylesheet" href="HomePage.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .blogs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            /* overflow: hidden; */
+            overflow-wrap: break-word;
+            transition: transform 0.3s ease;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+
+        /* .blog-content {
+            padding: 0.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        } */
+
+        .blog-title {
+            font-size: 1.5rem;
+            margin: 0 0 0.5rem 0;
+            color: #333;
+        }
+
+        .blog-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #f0f0f0;
+            border-radius: 15px;
+            font-size: 0.875rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+            flex-grow: 1;
+            max-height: 150px;
+            overflow-y: auto;
+            padding-right: 10px;
+            /* Styling the scrollbar */
+            scrollbar-width: thin;
+            scrollbar-color: #00458a #f0f0f0;
+        }
+
+        /* Webkit scrollbar styles */
+        .blog-excerpt::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .blog-excerpt::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 3px;
+        }
+
+        .blog-excerpt::-webkit-scrollbar-thumb {
+            background-color: #00458a;
+            border-radius: 3px;
+        }
+
+        .blog-meta {
+            font-size: 0.875rem;
+            color: #999;
+            margin-bottom: 1rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .blog-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: auto;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .edit-btn {
+            background-color: #00458a;
+            color: white;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background-color: #003366;
+            transform: translateY(-2px);
+        }
+
+        .delete-btn:hover {
+            background-color: #bb2d3b;
+            transform: translateY(-2px);
+        }
+
+        .no-blogs {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+            grid-column: 1 / -1;
+        }
+
+        .create-blog-btn {
+            display: inline-block;
+            /* padding: 0.75rem 1.5rem; */
+            background-color: #00458a;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .create-blog-btn:hover {
+            background-color: #003366;
+        }
+
+        @media (max-width: 768px) {
+            .blogs-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navdiv">
+            <div class="logo">
+                <a href="HomePage_dashBoard.html">
+                    <img src="assets/logo.png" alt="Logo">
+                </a>
+            </div>
+            <ul>
+                <!-- <li><a href="HomePage.html">Home</a></li> -->
+                <!-- <li><a href="HomePage_dashBoard.html">Dashboard</a></li> -->
+                <!-- <li><a href="CreateBlog.html">Create Blog</a></li> -->
+                <!-- <li><a href="MyBlogs.html">My Blogs</a></li> -->
+            </ul>
+            <div class="profile-section">
+                <div class="profile-container" id="profileContainer">
+                    <img src="assets/default-profile.png" alt="Profile" class="profile-pic">
+                    <span class="username" id="username-display">Username</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="assets/default-profile.png" alt="Profile" class="sidebar-profile-pic">
+            <span class="sidebar-username" id="sidebar-username">Username</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#"><i class="fas fa-user"></i> My Profile</a></li>
+            <li><a href="MyBlogs.html"><i class="fas fa-blog"></i> My Blogs</a></li>
+            <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+            <li><a href="#"><i class="fas fa-bell"></i> Notifications</a></li>
+            <li><a href="#"><i class="fas fa-question-circle"></i> Help</a></li>
+            <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+        <div class="main-content">
+            <h1 class="page-title">My Blogs</h1>
+            <div class="blogs-container" id="blogsContainer">
+                <!-- Blogs will be dynamically loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Your trusted source for insightful blogs and articles.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="HomePage.html">Home</a></li>
+                    <li><a href="HomePage_dashBoard.html">Dashboard</a></li>
+                    <li><a href="CreateBlog.html">Create Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@blogwebsite.com</p>
+                <p>Phone: +1 234 567 890</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Blog Website. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="MyBlogs.js"></script>
+</body>
+</html> 
